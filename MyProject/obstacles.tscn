@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bc7sqx2ddmalj"]
+
+[ext_resource type="Texture2D" uid="uid://dvexxn1nry53h" path="res://assets/cactus.png" id="1_car6s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oqkwf"]
+size = Vector2(42, 58)
+
+[node name="obstacles" type="Area2D" unique_id=16137155 groups=["obstacles"]]
+position = Vector2(96, 55)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=191379640]
+position = Vector2(0, -0.5)
+texture = ExtResource("1_car6s")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=552625473]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_oqkwf")
+metadata/_edit_group_ = true

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cxep341gmqy45"]
+
+[ext_resource type="Texture2D" uid="uid://6ixshqtk2ep1" path="res://assets/grass.png" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://17gm805ndbd7" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://c7ikrm3ffgx0l" path="res://player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://3ygjt27rbg1k" path="res://hud.tscn" id="4_1bvp3"]
+
+[node name="Main" type="Node" unique_id=1814149185]
+script = ExtResource("1_h2yge")
+
+[node name="BackGround" type="TextureRect" parent="." unique_id=65428451]
+offset_right = 478.0
+offset_bottom = 720.0
+texture = ExtResource("1_0xm2m")
+
+[node name="Player" parent="." unique_id=1363868792 instance=ExtResource("2_h2yge")]
+
+[node name="GameTimer" type="Timer" parent="." unique_id=1737628483]
+
+[node name="HUD" parent="." unique_id=1945561520 instance=ExtResource("4_1bvp3")]
+
+[node name="PowerupTimer" type="Timer" parent="." unique_id=399229242]
+
+[node name="Coin" type="AudioStreamPlayer2D" parent="." unique_id=863036776]
+
+[node name="End" type="AudioStreamPlayer2D" parent="." unique_id=1187535133]
+
+[node name="Level" type="AudioStreamPlayer2D" parent="." unique_id=287664781]
+
+[node name="Powerup" type="AudioStreamPlayer2D" parent="." unique_id=1248546933]
+
+[connection signal="hurt" from="Player" to="." method="_on_player_hurt"]
+[connection signal="pickup" from="Player" to="." method="_on_player_pickup"]
+[connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]
+[connection signal="start_game" from="HUD" to="." method="_on_hud_start_game"]
+[connection signal="timeout" from="PowerupTimer" to="." method="_on_powerup_timer_timeout"]
+[connection signal="finished" from="Coin" to="." method="_on_coin_finished"]
