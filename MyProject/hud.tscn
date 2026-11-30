@@ -17,6 +17,12 @@ font_size = 48
 font = ExtResource("1_37p78")
 font_size = 46
 
+[sub_resource type="LabelSettings" id="LabelSettings_record"]
+font = ExtResource("1_37p78")
+font_size = 32
+shadow_size = 3
+shadow_offset = Vector2(2, 2)
+
 [node name="HUD" type="CanvasLayer" unique_id=1945561520]
 script = ExtResource("1_64ctp")
 
@@ -27,6 +33,16 @@ offset_right = 452.0
 offset_bottom = 396.0
 text = "Coin Dash!"
 label_settings = SubResource("LabelSettings_n2snw")
+horizontal_alignment = 1
+
+[node name="Record" type="Label" parent="." unique_id=1735204417]
+visible = false
+offset_left = 37.0
+offset_top = 400.0
+offset_right = 452.0
+offset_bottom = 450.0
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_record")
 horizontal_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2127744853]

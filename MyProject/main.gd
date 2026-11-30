@@ -48,6 +48,9 @@ func spawn_coins():
 	$LevelSound.play()
 	for i in level + 4:
 		var c = coin_scene.instantiate()
+		# [업그레이드 3] 레벨마다 첫 번째 코인은 빨간 코인
+		if i == 0:
+			c.is_red = true
 		add_child(c)
 		c.screensize = screensize
 		c.position = Vector2(
@@ -62,6 +65,13 @@ func _on_player_pickup(t) -> void:
 			$CoinSound.play()
 			score = score + 10
 			$HUD.update_score(score)
+		"red_coin":
+			# [업그레이드 3] 빨간 코인: 점수 + 캐릭터 속도 랜덤 변경
+			$CoinSound.play()
+			score = score + 10
+			$HUD.update_score(score)
+			$Player.speed = randi_range(150, 600)
+			$HUD.show_message("Speed " + str(int($Player.speed)))
 		"powerup":
 			$PowerupSound.play()
 			time_left = time_left + 5
@@ -82,7 +92,7 @@ func game_over():
 	$PowerupTimer.stop()
 	get_tree().call_group("coins", "queue_free")
 	get_tree().call_group("powerups", "queue_free")
-	$HUD.show_game_over()
+	$HUD.show_game_over(score)
 	$Player.die()
 
 

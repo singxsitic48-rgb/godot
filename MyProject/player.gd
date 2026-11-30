@@ -5,12 +5,12 @@ signal hurt
 @export var speed: float = 300
 var vel = Vector2.ZERO
 var screensize = Vector2(480, 720)
-
+var base_speed: float = 300
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	base_speed = speed
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -29,6 +29,7 @@ func _process(delta: float) -> void:
 		$AnimatedSprite2D.flip_h = vel.x < 0 
 func start():
 	set_process(true)
+	speed = base_speed  # 새 게임마다 원래 속도로
 	position = screensize / 2
 	$AnimatedSprite2D.animation = "idle"
 func die():
@@ -39,7 +40,10 @@ func die():
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("coins"):
 		area.pickup()
-		pickup.emit("coin")
+		if area.is_red:
+			pickup.emit("red_coin")
+		else:
+			pickup.emit("coin")
 	if area.is_in_group("powerups"):
 		area.pickup()
 		pickup.emit("powerup")
