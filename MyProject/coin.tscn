@@ -49,21 +49,25 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("11_8np4n")
 }],
-"loop": 1,
+"loop": false,
 "name": &"coin",
 "speed": 10.0
 }]
 
-[node name="Area2D" type="Area2D" unique_id=1303353241]
+[sub_resource type="CircleShape2D" id="CircleShape2D_coin"]
+radius = 20.0
+
+[node name="Coin" type="Area2D" unique_id=1303353241 groups=["coins"]]
 script = ExtResource("1_ciu18")
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1901349801]
+scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_oqkwf")
 animation = &"coin"
-frame_progress = 0.68286777
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=758856121]
+shape = SubResource("CircleShape2D_coin")
 
 [node name="Timer" type="Timer" parent="." unique_id=1133720341]
 

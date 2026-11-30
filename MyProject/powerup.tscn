@@ -45,27 +45,31 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("10_i4oat")
 }],
-"loop": 1,
+"loop": false,
 "name": &"powerup",
 "speed": 8.0
 }]
 
-[node name="Powerup" type="Area2D" unique_id=1292652566 groups=["powerup"]]
+[sub_resource type="CircleShape2D" id="CircleShape2D_pow"]
+radius = 22.0
+
+[node name="Powerup" type="Area2D" unique_id=1292652566 groups=["powerups"]]
 script = ExtResource("1_13pq6")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2087315278]
-scale = Vector2(0.51043856, 0.47439662)
+scale = Vector2(0.45, 0.45)
 sprite_frames = SubResource("SpriteFrames_oqkwf")
 animation = &"powerup"
-frame_progress = 0.23913415
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=661368266]
-scale = Vector2(-21797.309, -847691.7)
+shape = SubResource("CircleShape2D_pow")
 
 [node name="Timer" type="Timer" parent="." unique_id=1702523449]
 
 [node name="LifeTime" type="Timer" parent="." unique_id=198336284]
 wait_time = 2.0
 one_shot = true
+autostart = true
 
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="LifeTime" to="." method="_on_life_time_timeout"]
